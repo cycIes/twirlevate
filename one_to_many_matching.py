@@ -15,8 +15,8 @@ record_dancers(dancers, "dancers_list")
  
 # Generate dancer user
 user = generate_dancers(1, seed=10)[0]
-user["id"] = len(dancers) + 1
-user["name"] = f"Dancer_{user['id']}"
+user.id = len(dancers) + 1
+user.name = f"Dancer_{user.id}"
 # print("\nUser: ")
 # print(user)
 record_dancers([user], "user")
@@ -40,7 +40,7 @@ dancers.append(user)
 scored_pairs = {}
 
 for pair in possible_pairs:
-	score = score_pair(pair, dancers, shared_style_count)
+	score = score_pair(pair, {d.id: d for d in dancers}, shared_style_count)
 	pair["score"] = score
 	scored_pairs[(pair["dancers"][0], pair["dancers"][1], pair['style'])] = score
 	print(pair)

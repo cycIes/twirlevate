@@ -30,7 +30,7 @@ for shared_style in shared_style_count:
 scored_pairs = {}
 
 for pair in possible_pairs:
-	score = score_pair(pair, dancers, shared_style_count)
+	score = score_pair(pair, {d.id: d for d in dancers}, shared_style_count)
 	pair["score"] = score
 	scored_pairs[(pair["dancers"][0], pair["dancers"][1], pair['style'])] = score
 	print(pair)
@@ -46,7 +46,8 @@ for pair in possible_pairs:
 	dancer_j_id = pair["dancers"][1]
 	style = pair["style"]
 	key = (dancer_i_id, dancer_j_id, style)
-	is_paired[key] = model.NewBoolVar(f"is_paired_{dancer_i_id}_{dancer_j_id}_{style}")
+	if scored_pairs[key] != 0:
+		is_paired[key] = model.NewBoolVar(f"is_paired_{dancer_i_id}_{dancer_j_id}_{style}")
 
 # constrain to one partner per dancer in a given style
 for dancer in dancers:
@@ -56,20 +57,20 @@ for dancer in dancers:
 # create boolean variable for each dancer (whether the dancer has a partner or not)
 has_partner = {}
 for dancer in dancers:
-	has_partner[dancer["id"]] = model.NewBoolVar(f"has_partner_{dancer['id']}")
+	has_partner[dancer.id] = model.NewBoolVar(f"has_partner_{dancer.id}")
 
 	# link it to whether any of their pairings are active, in any style
 	relevant_vars = [
 			is_paired[key] for key in is_paired
-			if dancer["id"] in key[:2]
+			if dancer.id in key[:2]
 	]
 	# has_partner can only be 1 if at least one pairing involving them is 1
-	model.Add(sum(relevant_vars) >= has_partner[dancer["id"]])
+	model.Add(sum(relevant_vars) >= has_partner[dancer.id])
 	# and it can't be 1 if none of them are (optional but keeps it tight —
 	# not strictly required since Maximize will naturally push it to 1 whenever possible)
 
 # maximize number of people who get a partner
-model.Maximize(sum(has_partner[dancer["id"]] for dancer in dancers))
+model.Maximize(sum(has_partner[dancer.id] for dancer in dancers))
 
 solver = cp_model.CpSolver()
 status = solver.Solve(model)
@@ -78,7 +79,7 @@ max_coverage = solver.ObjectiveValue()
 print("Max dancers covered:", max_coverage)
 
 # lock in the coverage result as a hard constraint
-model.Add(sum(has_partner[dancer["id"]] for dancer in dancers) == int(max_coverage))
+model.Add(sum(has_partner[dancer.id] for dancer in dancers) == int(max_coverage))
 
 # maximize total pairings
 # constrained to only search among solutions that already hit max coverage
@@ -86,7 +87,11 @@ model.Maximize(sum(is_paired[key] for key in is_paired))
 
 status = solver.Solve(model)
 
-print("Total pairings, given max coverage held:", solver.ObjectiveValue())
+max_pairings = solver.ObjectiveValue()
+print("Total pairings, given max coverage held:", max_pairings)
+
+# lock in the coverage result as a hard constraint
+model.Add(sum(is_paired[key] for key in is_paired) == int(max_pairings))
 
 # maximize score across pairs
 model.Maximize(sum(is_paired[key] * scored_pairs[key] for key in is_paired))
