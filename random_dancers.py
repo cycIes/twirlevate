@@ -1,5 +1,5 @@
 from dancer_constants import LEVELS, ROLES, STYLES
-from main import Dancer
+from models import Dancer
 import random
 
 def make_dancer(dancer_id, all_ids):
@@ -7,8 +7,8 @@ def make_dancer(dancer_id, all_ids):
     danced_styles = random.sample(STYLES, k=random.randint(1, 4))
     styles = {style: {"role": None, "level": None} for style in danced_styles}
     for style in styles:
-      styles[style]["role"] = random.choice(ROLES)
-      styles[style]["level"] = random.choice(LEVELS)
+        styles[style]["role"] = random.choice(ROLES)
+        styles[style]["level"] = random.choice(LEVELS)
 
     # partner preferences: 0-2 wanted, 0-1 excluded (excluding self)
     others = [i for i in all_ids if i != dancer_id]

@@ -19,7 +19,7 @@ for pair in possible_pairs:
 	print([dancer.id for dancer in pair["dancers"]], pair["style"])
 
 print("\n")
-print("Number of shared styles per pair (with role compatability)")
+print("Number of shared styles per pair (with role compatibility)")
 for shared_style in shared_style_count:
 	print(shared_style, shared_style_count[shared_style])
 
@@ -58,8 +58,6 @@ for dancer in dancers:
 	]
 	# has_partner can only be 1 if at least one pairing involving them is 1
 	model.Add(sum(relevant_vars) >= has_partner[dancer.id])
-	# and it can't be 1 if none of them are (optional but keeps it tight —
-	# not strictly required since Maximize will naturally push it to 1 whenever possible)
 
 # maximize number of people who get a partner
 model.Maximize(sum(has_partner[dancer.id] for dancer in dancers))

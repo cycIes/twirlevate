@@ -1,5 +1,7 @@
-ROLES = ["Leader", "Follower", "Switch"]
-LEVELS = ["Newcomer", "Bronze", "Silver", "Gold", "Novice", "Pre-Champ", "Champ"]
-LEVEL_VALS = {"Newcomer": 0, "Bronze": 1, "Silver": 2, "Gold": 3, "Novice": 4, "Pre-Champ": 5, "Champ": 6}
+from models import Level, Role, Style
+
+ROLES = [role.value for role in Role]
+LEVELS = [level.value for level in Level]
+LEVEL_VALS = {LEVELS[i]: i for i in range(len(LEVELS))}
 MAX_LEVEL_DIFF = 1
-STYLES = ["Smooth", "Standard", "Rhythm", "Latin"]
+STYLES = [style.value for style in Style]

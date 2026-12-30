@@ -14,7 +14,10 @@ def match_to_one(target, dancers):
     rankings = []
     seen = set()
     for pair in ranked_matches:
-        dancer = pair["dancers"][0]
+        if pair["dancers"][0].id == target.id:
+            dancer = pair["dancers"][1]
+        else:
+            dancer = pair["dancers"][0]
         if dancer.id not in seen:
             seen.add(dancer.id)
             rankings.append(dancer)

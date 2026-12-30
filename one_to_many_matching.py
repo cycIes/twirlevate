@@ -24,7 +24,7 @@ for pair in possible_pairs:
 	print([dancer.id for dancer in pair["dancers"]], pair["style"])
 
 print("\n")
-print("Number of shared styles per pair (with role compatability)")
+print("Number of shared styles per pair (with role compatibility)")
 for shared_style in shared_style_count:
 	print(shared_style, shared_style_count[shared_style])
 
@@ -37,8 +37,8 @@ def pair_score(pair):
 
 ranked_matches = []
 for pair in scored_pairs.items():
-    if pair[1] != 0:
-    	ranked_matches.append(pair)
+	if pair[1] != 0:
+		ranked_matches.append(pair)
 ranked_matches.sort(key=pair_score, reverse=True)
 
 print("\nRankings:")
