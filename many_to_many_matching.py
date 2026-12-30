@@ -3,7 +3,7 @@
 from random_dancers import generate_dancers, record_dancers
 from dancer import Dancer
 from ortools.sat.python import cp_model
-from matching_helper import pair_dancers_to_many, score_pair
+from matching_helper import pair_dancers_to_many, score_pairs
 
 # Generate random dancers to match
 
@@ -18,7 +18,7 @@ record_dancers(dancers, "dancers_list")
 possible_pairs, shared_style_count = pair_dancers_to_many(dancers)
 
 for pair in possible_pairs:
-    print(pair)
+	print([dancer.id for dancer in pair["dancers"]], pair["style"])
 
 print("\n")
 print("Number of shared styles per pair (with role compatability)")
@@ -27,13 +27,7 @@ for shared_style in shared_style_count:
 
 # Score all the possible pairs
 
-scored_pairs = {}
-
-for pair in possible_pairs:
-	score = score_pair(pair, {d.id: d for d in dancers}, shared_style_count)
-	pair["score"] = score
-	scored_pairs[(pair["dancers"][0], pair["dancers"][1], pair['style'])] = score
-	print(pair)
+scored_pairs = score_pairs(possible_pairs, shared_style_count)
 
 print(scored_pairs)
 
@@ -42,8 +36,8 @@ model = cp_model.CpModel()
 # create boolean variable for each pair (pair is either partnered or not)
 is_paired = {}
 for pair in possible_pairs:
-	dancer_i_id = pair["dancers"][0]
-	dancer_j_id = pair["dancers"][1]
+	dancer_i_id = pair["dancers"][0].id
+	dancer_j_id = pair["dancers"][1].id
 	style = pair["style"]
 	key = (dancer_i_id, dancer_j_id, style)
 	if scored_pairs[key] != 0:
@@ -52,7 +46,7 @@ for pair in possible_pairs:
 # constrain to one partner per dancer in a given style
 for dancer in dancers:
 	for style in Dancer.STYLES:
-		model.Add(sum(is_paired[key] for key in is_paired if dancer["id"] in key[:2] and key[2] == style) <= 1)
+		model.Add(sum(is_paired[key] for key in is_paired if dancer.id in key[:2] and key[2] == style) <= 1)
 
 # create boolean variable for each dancer (whether the dancer has a partner or not)
 has_partner = {}

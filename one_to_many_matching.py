@@ -1,9 +1,7 @@
 # Create fake dancers with random characteristics
 
 from random_dancers import generate_dancers, record_dancers
-from dancer import Dancer
-from ortools.sat.python import cp_model
-from matching_helper import pair_dancers_to_one, score_pair
+from matching_helper import pair_dancers_to_one, score_pairs
 
 # Generate random dancers to match
 
@@ -26,7 +24,7 @@ record_dancers([user], "user")
 possible_pairs, shared_style_count = pair_dancers_to_one(user, dancers)
 
 for pair in possible_pairs:
-	print(pair)
+	print([dancer.id for dancer in pair["dancers"]], pair["style"])
 
 print("\n")
 print("Number of shared styles per pair (with role compatability)")
@@ -35,15 +33,7 @@ for shared_style in shared_style_count:
 
 # Score all the possible pairs
 
-dancers.append(user)
-
-scored_pairs = {}
-
-for pair in possible_pairs:
-	score = score_pair(pair, {d.id: d for d in dancers}, shared_style_count)
-	pair["score"] = score
-	scored_pairs[(pair["dancers"][0], pair["dancers"][1], pair['style'])] = score
-	print(pair)
+scored_pairs = score_pairs(possible_pairs, shared_style_count)
 
 def pair_score(pair):
     return pair[1]

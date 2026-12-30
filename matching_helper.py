@@ -2,14 +2,14 @@ from dancer import Dancer
 
 ACCEPTABLE_ROLE_MATCHES = [{"Leader", "Follower"}, {"Leader", "Switch"}, {"Follower", "Switch"}, {"Switch", "Switch"}]
 ATTR_BASE_SCORES = {"level": 100, "want": 100, "mutual_want": 100, "height": 100, "shared_styles": 100}
-# attr_weights = {"level": 1, "height": 0.5, "location": 0.3}
+attr_weights = {"level": 0.8, "height": 0.2}
 
 
 def pair_dancers_to_many(dancers):
     possible_pairs = []
     shared_style_count = {}
 
-    for i in range(len(dancers) - 1):
+    for i in range(len(dancers)):
         dancer_i = dancers[i]
         other_dancers = dancers[i + 1:]
         possible_pairs_i, shared_style_count_i = pair_dancers_to_one(dancer_i, other_dancers)
@@ -30,17 +30,27 @@ def pair_dancers_to_one(target, dancers):
                 if style_i == style_j:
                 # Check if roles are compatible
                     if {dancer_i.styles[style_i].role, dancer_j.styles[style_j].role} in ACCEPTABLE_ROLE_MATCHES:
-                        possible_pairs.append({"dancers": [dancer_i.id, dancer_j.id], "style": style_i, "score": 0})
+                        possible_pairs.append({"dancers": [dancer_i, dancer_j], "style": style_i, "score": 0})
                         if (dancer_i.id, dancer_j.id) not in shared_style_count:
                             shared_style_count[(dancer_i.id, dancer_j.id)] = 1
                         else:
                             shared_style_count[(dancer_i.id, dancer_j.id)] += 1
     return possible_pairs, shared_style_count
 
-def score_pair(pair, dancers_by_id, shared_style_count):
-    # dancers_by_id maps dancer id -> dancer, and must include both dancers in the pair
-    dancer_i = dancers_by_id[pair["dancers"][0]]
-    dancer_j = dancers_by_id[pair["dancers"][1]]
+def score_pairs(pairs, shared_style_count):
+    scored_pairs = {}
+    
+    for pair in pairs:
+        dancer_i, dancer_j = pair["dancers"]
+        style = pair["style"]
+
+        score = score_pair(dancer_i, dancer_j, style, shared_style_count)
+        scored_pairs[(dancer_i.id, dancer_j.id, style)] = score
+        print([dancer_i.id, dancer_j.id], style, score)
+
+    return scored_pairs
+
+def score_pair(dancer_i, dancer_j, style, shared_style_count):
     score = 0
 
     # score 0 if at least one dancer doesn't want to dance with the other
@@ -48,7 +58,7 @@ def score_pair(pair, dancers_by_id, shared_style_count):
         return score
 
     # level match
-    level_difference = abs(Dancer.LEVEL_VALS[dancer_i.styles[pair["style"]].level] - Dancer.LEVEL_VALS[dancer_j.styles[pair["style"]].level])
+    level_difference = abs(Dancer.LEVEL_VALS[dancer_i.styles[style].level] - Dancer.LEVEL_VALS[dancer_j.styles[style].level])
     
     if level_difference > 1:
         return score
