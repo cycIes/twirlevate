@@ -6,8 +6,6 @@ from matching_helper import pair_dancers_to_one, score_pairs
 # Generate random dancers to match
 
 dancers = generate_dancers(50, seed=50)
-# for dancer in dancers:
-# 	print(dancer)
 
 record_dancers(dancers, "dancers_list")
  
@@ -15,8 +13,7 @@ record_dancers(dancers, "dancers_list")
 user = generate_dancers(1, seed=10)[0]
 user.id = len(dancers) + 1
 user.name = f"Dancer_{user.id}"
-# print("\nUser: ")
-# print(user)
+
 record_dancers([user], "user")
 
 # Find all possible pairings of dancers
@@ -43,6 +40,7 @@ for pair in scored_pairs.items():
     if pair[1] != 0:
     	ranked_matches.append(pair)
 ranked_matches.sort(key=pair_score, reverse=True)
+
 print("\nRankings:")
 for i in range(min(10, len(ranked_matches))):
 	print(ranked_matches[i])

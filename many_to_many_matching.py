@@ -1,15 +1,13 @@
 # Create fake dancers with random characteristics
 
 from random_dancers import generate_dancers, record_dancers
-from dancer import Dancer
+from dancer_constants import STYLES
 from ortools.sat.python import cp_model
 from matching_helper import pair_dancers_to_many, score_pairs
 
 # Generate random dancers to match
 
 dancers = generate_dancers(16, seed=40)
-# for dancer in dancers:
-# 	print(dancer)
  
 record_dancers(dancers, "dancers_list")
 
@@ -45,7 +43,7 @@ for pair in possible_pairs:
 
 # constrain to one partner per dancer in a given style
 for dancer in dancers:
-	for style in Dancer.STYLES:
+	for style in STYLES:
 		model.Add(sum(is_paired[key] for key in is_paired if dancer.id in key[:2] and key[2] == style) <= 1)
 
 # create boolean variable for each dancer (whether the dancer has a partner or not)

@@ -1,31 +1,22 @@
-from dancer import Dancer
-from main import Dancer as d
+from dancer_constants import LEVELS, ROLES, STYLES
+from main import Dancer
 import random
 
 def make_dancer(dancer_id, all_ids):
     # Assign any combination of the 4 styles, each having any combination of roles and levels
-    danced_styles = random.sample(Dancer.STYLES, k=random.randint(1, 4))
+    danced_styles = random.sample(STYLES, k=random.randint(1, 4))
     styles = {style: {"role": None, "level": None} for style in danced_styles}
     for style in styles:
-      styles[style]["role"] = random.choice(Dancer.ROLES)
-      styles[style]["level"] = random.choice(Dancer.LEVELS)
+      styles[style]["role"] = random.choice(ROLES)
+      styles[style]["level"] = random.choice(LEVELS)
 
     # partner preferences: 0-2 wanted, 0-1 excluded (excluding self)
     others = [i for i in all_ids if i != dancer_id]
     wants = random.sample(others, k=min(random.randint(0, 2), len(others)))
     remaining = [i for i in others if i not in wants]
     excludes = random.sample(remaining, k=min(random.randint(0, 1), len(remaining)))
-
-    # return {
-    #     "id": dancer_id,
-    #     "name": f"Dancer_{dancer_id}",
-    #     "styles": styles,
-    #     "height_in": round(random.uniform(60, 76), 1),  # inches, no shoes
-    #     "wants": wants,
-    #     "excludes": excludes,
-    # }
     
-    return d(
+    return Dancer(
         id=dancer_id,
         name=f"Dancer_{dancer_id}",
         styles=styles,
@@ -47,8 +38,9 @@ def dancer_to_string(dancer):
         dancer_str += f"{key}: {dancer_dict[key]}\n"
     dancer_str += "\n"
     return dancer_str
-    
+
 def record_dancers(dancers, file_name):
+    """Stores a list in a txt file"""
     with open(f"records/{file_name}.txt", "w") as f:
         for dancer in dancers:
             f.write(dancer_to_string(dancer))
