@@ -1,0 +1,21 @@
+[project]
+name = "matching"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "CycIes", email = "79021718+cycIes@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]>=0.170.8",
+    "ortools>=9.15.6755",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+matching = "matching:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
