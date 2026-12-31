@@ -6,3 +6,6 @@ env/
 # Ignore pycache
 __pycache__/
 *.pyc
+
+# Ignore records (used during testing to see dancer info)
+records/

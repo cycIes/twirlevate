@@ -1,7 +1,0 @@
-id: 51
-name: Dancer_51
-styles: {<Style.LATIN: 'Latin'>: {'role': <Role.FOLLOWER: 'Follower'>, 'level': <Level.NOVICE: 'Novice'>}}
-height_in: 67.4
-wants: set()
-excludes: set()
-
