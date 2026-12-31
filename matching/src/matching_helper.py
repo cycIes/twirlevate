@@ -24,10 +24,14 @@ def pair_dancers_to_many(dancers):
     return possible_pairs, shared_style_count
 
 def pair_dancers_to_one(target, dancers):
+    
     possible_pairs = []
     shared_style_count = {}
     
     for dancer_i in dancers:
+        if target.id == dancer_i.id:
+            continue
+        
         for style_i in dancer_i.styles:
             for style_target in target.styles:
                 # Check that styles match

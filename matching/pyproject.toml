@@ -1,5 +1,5 @@
 [project]
-name = "twirlevate"
+name = "matching"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -8,11 +8,13 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "fastapi[standard]>=0.169.0",
+    "fastapi[standard]>=0.170.8",
+    "ortools>=9.15.6755",
+    "pydantic>=2.14.4",
 ]
 
 [project.scripts]
-twirlevate = "twirlevate:main"
+matching = "matching:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]

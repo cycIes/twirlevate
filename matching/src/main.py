@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from helper import match_to_one
+from api_matching import match_to_one
 from models import Matchings, MatchToOneRequest
 
 app = FastAPI()

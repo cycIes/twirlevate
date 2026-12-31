@@ -1,6 +1,9 @@
 from dancer_constants import LEVELS, ROLES, STYLES
 from models import Dancer
+from pathlib import Path
 import random
+
+RECORDS_DIR = Path(__file__).parent / "records"
 
 def make_dancer(dancer_id, all_ids):
     # Assign any combination of the 4 styles, each having any combination of roles and levels
@@ -41,7 +44,7 @@ def dancer_to_string(dancer):
 
 def record_dancers(dancers, file_name):
     """Stores a list in a txt file"""
-    with open(f"records/{file_name}.txt", "w") as f:
+    with open(RECORDS_DIR / f"{file_name}.txt", "w") as f:
         for dancer in dancers:
             f.write(dancer_to_string(dancer))
     
