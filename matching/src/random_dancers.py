@@ -1,9 +1,14 @@
 from dancer_constants import LEVELS, ROLES, STYLES
 from models import Dancer
+import os
 from pathlib import Path
 import random
 
-RECORDS_DIR = Path(__file__).parent / "records"
+RECORDS_DIR_NAME = "records"
+RECORDS_DIR = Path(__file__).parent / RECORDS_DIR_NAME
+if not os.path.isdir(RECORDS_DIR):
+    print(f"Creating new {RECORDS_DIR_NAME} directory")
+    os.mkdir(RECORDS_DIR)
 
 def make_dancer(dancer_id, all_ids):
     # Assign any combination of the 4 styles, each having any combination of roles and levels
